@@ -4,6 +4,11 @@
 🔗 [GitHub](https://github.com/[username]) | 🔗 [LinkedIn](https://linkedin.com/in/[username])  
 
 ---
+## Professional Summary
+
+Self-driven **Bioinformatics Scientist** & **AI-Driven Data Specialist** with expertise in life science informatics, agentic AI, and advanced NLP/LLM techniques for drug discovery, microbiome analysis, and clinical data workflows. Proven ability to deliver impact through FAIR data modeling, scalable computational pipelines, and research software for translational medicine.
+
+---
 
 ## EDUCATION  
 **MSc. Life Science Informatics**  
@@ -22,21 +27,20 @@ Amity University, Uttar Pradesh | *July 2017 – June 2020*
 ## WORK EXPERIENCE  
 **Thesis Student/Student Assistant**  
 *Fraunhofer SCAI* | *April 2025 – Present (Expected)*  
-- Researching microbiome lab processes and FAIR-compliant data models for translational research.  
-- Designing reusable data models and using LLMs for ontology learning/data harmonization.  
-- Mapping shared knowledge across microbiome research communities.  
+- Engineered **FAIR-compliant data models** and automated knowledge extraction for translational microbiome research using agentic-AI, NLP, and LLMs (Python, Docker).
+- Reduced data harmonization time by 30% via LLM- and RAG-powered ontology pipelines.
+- Mapped knowledge across microbiome communities using scalable Python workflows. 
 
 **Web Development Intern & Editorial Assistant**  
 *ZB MED - PUBLISSO* | *Mar 2023 – Dec 2023*  
-- Developed the PUBLISSO website molecules listing page using HTML/CSS/JavaScript.  
-- Automated data masking for GDPR compliance and optimized editorial workflows.  
-- Built bibliographic tools for researchers and improved CMS efficiency by **20%**.  
+- Developed GDPR-compliant bibliographic tools and clinical metadata solutions (HTML/CSS/JS).
+- Automated data masking and CMS workflows, improving platform efficiency by 20%.
+- Supported biomedical data infrastructure integration with agentic-AI systems.
 
 **Research Trainee**  
 *CSIR – Institute of Microbial Technology (IMTECH)* | *May 2022 – Aug 2022*  
-- Developed ML models (SCM, SVM, Random Forests) for antimicrobial resistance diagnostics.  
-- Created an automated pipeline for clinical isolate characterization using CLSI/EUCAST standards.  
-- Applied NLP to identify COVID-19 drug inhibitors.  
+- Built machine learning models (SVM, Random Forest, CNN) for AMR diagnostics and gene prediction.
+- Automated clinical isolate pipelines according to CLSI/EUCAST standards.
 
 **Business Analyst Intern**  
 *JSimple, IT Training and Development* | *Aug 2021 – Nov 2021*  
@@ -63,10 +67,13 @@ Amity University, Uttar Pradesh | *July 2017 – June 2020*
 ---
 
 ## SKILLS  
-**Technical**: Python, PyTorch, SQL, Linux, Docker, Git, HTML/CSS, JavaScript, MongoDB  
-**Data Science**: Machine Learning, Deep Learning, NLP, Data Visualization (Matplotlib/Seaborn/Tableau)  
-**Tools**: Scikit-learn, OpenCV, TensorFlow, SPSS, Galaxy Platform  
-**Languages**: English (Fluent), German (B1), Hindi, Punjabi  
+**Programming:** Python, SQL, JavaScript, HTML, CSS, React.js  
+**Machine Learning & AI:** Deep Learning, Neural Networks, NLP, LLMs, RAG Systems, Model Evaluation  
+**Agentic-AI & Data Integration:** Agentic workflows, semantic search, multi-modal agent platforms  
+**Tools/Technologies:** PyTorch, TensorFlow, Keras, Docker, Galaxy, FastAPI, SQLAlchemy, Tableau, Linux, MongoDB  
+**Bioinformatics:** Genome assembly/evaluation (QUAST, ABRicate), FAIR data, translational models  
+**Web & Databases:** HTML5, CSS3, React.js, RESTful APIs, CRUD, Firebase  
+**Software:** Jupyter Notebook, Visual Studio Code, Inkscape, Zotero
 
 ---
 
