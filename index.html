@@ -3,518 +3,1538 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jasmeer Singh Kalra - Portfolio</title>
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
+    <title>Jasmeer Singh | Doctoral Candidate at University of Bonn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --primary-color: #2A2A72;
-            --secondary-color: #009FFD;
-            --accent-color: #FFA400;
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #38b2ac;
+            --dark: #0f172a;
+            --light: #f7fafc;
+            --gray: #64748b;
+            --gradient: linear-gradient(135deg, #1a365d 0%, #2c5282 50%, #38b2ac 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Raleway', sans-serif;
-            background: #f8f9fa;
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
         }
 
-        h1, h2, h3 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
         }
 
-        .hero-section {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--gray);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdfa 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(56, 178, 172, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 178, 172, 0.1);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #48bb78;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            color: var(--gray);
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
             color: white;
-            padding: 8rem 0;
-            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
         }
 
-        .skill-badge {
-            background: var(--secondary-color);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            margin: 0.3rem;
-            display: inline-block;
-            transition: transform 0.3s;
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(26, 54, 93, 0.3);
         }
 
-        .skill-badge:hover {
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--dark);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .hero-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .hero-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: white;
+            color: var(--gray);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .hero-links a:hover {
+            color: var(--accent);
             transform: translateY(-3px);
         }
 
-        .timeline {
-            position: relative;
-            max-width: 1000px;
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            max-width: 600px;
             margin: 0 auto;
         }
-        .progress {
-                height: 20px;
-                border-radius: 10px;
-                background-color: #e9ecef;
-            }
-        .progress-bar {
-                font-size: 14px;
-                line-height: 20px;
-            }
-        .timeline::after {
+
+        .section-line {
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            background: var(--gradient);
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
             content: '';
             position: absolute;
-            width: 4px;
-            background: var(--primary-color);
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .about-image h3 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .about-image p {
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .about-content h3 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 1.0625rem;
+        }
+
+        .highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .highlight {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--light);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .highlight i {
+            color: var(--accent);
+        }
+
+        /* Experience Section */
+        .experience {
+            background: var(--light);
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
             top: 0;
             bottom: 0;
-            left: 50%;
-            margin-left: -2px;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 2px;
         }
 
         .timeline-item {
-            padding: 20px 40px;
             position: relative;
-            width: 50%;
-            background: white;
-            border-radius: 10px;
+            padding-left: 40px;
             margin-bottom: 40px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
-        .publication-card {
-            border-left: 4px solid var(--secondary-color);
-            transition: transform 0.3s;
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--accent);
+            border-radius: 50%;
         }
 
-        .publication-card:hover {
+        .timeline-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-card:hover {
             transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
         }
 
-        .language-progress {
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .timeline-header h4 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .timeline-header h5 {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .timeline-date {
+            background: rgba(56, 178, 172, 0.1);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .timeline-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray);
+            font-size: 0.875rem;
+            margin-top: 8px;
+        }
+
+        .timeline-tasks {
+            list-style: none;
+        }
+
+        .timeline-tasks li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 12px;
+            color: var(--gray);
+        }
+
+        .timeline-tasks li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
             height: 8px;
-            border-radius: 4px;
-            background: #e9ecef;
+            background: var(--accent);
+            border-radius: 50%;
         }
 
-        .language-progress div {
-            background: var(--accent-color);
-            height: 100%;
-            border-radius: 4px;
+        /* Skills Section */
+        .skills {
+            background: white;
         }
 
-        .footer {
-            background-color: var(--primary-color);
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .skill-card {
+            background: var(--light);
+            padding: 28px;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: white;
-            padding: 1rem 0;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .skill-card h4 {
+            font-size: 1.125rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: white;
+            color: var(--gray);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Research Focus */
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .focus-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .focus-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .focus-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .focus-card p {
+            opacity: 0.9;
+            font-size: 0.9375rem;
+            position: relative;
+        }
+
+        /* Publications Section */
+        .publications {
+            background: var(--light);
+        }
+
+        .pub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .pub-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .pub-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .pub-journal {
+            display: inline-block;
+            background: rgba(56, 178, 172, 0.1);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .pub-card h4 {
+            font-size: 1.125rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .pub-card p {
+            color: var(--gray);
+            font-size: 0.9375rem;
+            margin-bottom: 16px;
+        }
+
+        .pub-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .pub-link:hover {
+            gap: 12px;
+        }
+
+        /* Education Section */
+        .education {
+            background: white;
+        }
+
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .edu-card {
+            background: var(--light);
+            padding: 32px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .edu-card h4 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .edu-card h5 {
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .edu-date {
+            color: var(--gray);
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+
+        .edu-details {
+            list-style: none;
+        }
+
+        .edu-details li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+            margin-bottom: 8px;
+            font-size: 0.9375rem;
+        }
+
+        .edu-details li i {
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--dark);
+            color: white;
+        }
+
+        .contact .section-header h2 {
+            color: white;
+        }
+
+        .contact .section-header p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: 24px;
+        }
+
+        .contact-info > p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .contact-item i {
+            width: 48px;
+            height: 48px;
+            background: rgba(56, 178, 172, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0f1a;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Menu */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: var(--primary);
+            margin: 5px 0;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                gap: 16px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pub-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
         }
     </style>
 </head>
 <body>
-
-<!-- Hero Section -->
-<section class="hero-section text-center">
-    <div class="container">
-        <h1 class="display-3 mb-4">Jasmeer Singh Kalra</h1>
-        <p class="lead mb-4">MSc Life Science Informatics Researcher & AI Developer | Bioinformatics & Data Science Enthusiast</p>
-        <div class="d-flex justify-content-center gap-3">
-            <a href="https://github.com/Jasmeer57" class="btn btn-light btn-lg">
-                <i class="fab fa-github"></i> GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/jasmeer-singh/" class="btn btn-outline-light btn-lg">
-                <i class="fab fa-linkedin"></i> LinkedIn
-            </a>
-            <a href="mailto:s78jkalr@uni-bonn.de" class="btn btn-outline-light btn-lg">
-                <i class="fas fa-envelope"></i> Email </a>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">JS.</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
-    </div>
-</section>
+    </nav>
 
-<!-- Research Focus -->
-<section class="py-5 bg-white">
-    <div class="container text-center">
-        <h2 class="mb-5" data-aos="fade-up">Research Focus Areas</h2>
-        <div class="row g-4">
-            <div class="col-md-4" data-aos="zoom-in">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <i class="fas fa-dna fa-3x text-primary mb-3"></i>
-                        <h5>Bioinformatics Automation</h5>
-                        <p>Developing AI-powered pipelines for antimicrobial resistance prediction and analysis of genomic data.</p>
-                    </div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Jasmeer Singh</h1>
+                <h2>Doctoral Candidate | Intelligent Systems for Microbiome</h2>
+                <p style="color: var(--accent); font-size: 0.875rem; font-weight: 600; margin-top: -16px; margin-bottom: 16px;">
+                    <i class="fas fa-university"></i> University of Bonn | Supervised by Prof. Martin Hofmann-Apitius & Prof. Marie-Christine Simon
+                </p>
+                <p class="hero-description">
+                    Applied AI, FAIR Data Systems, and Microbiome Informatics. Structuring and standardizing
+                    life science data to make it reusable and interoperable through FAIR-compliant pipelines,
+                    LLM/NLP systems, and RAG architectures.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i> Get In Touch
+                    </a>
+                    <a href="https://github.com/Jasmeer57" target="_blank" class="btn btn-outline">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/jasmeer-singh/" target="_blank" class="btn btn-outline">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+                <div class="hero-links">
+                    <a href="mailto:s78jkalr@uni-bonn.de" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://github.com/Jasmeer57" target="_blank" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jasmeer-singh/" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://jasmeer57.github.io/Portfolio_Jasmeer/" target="_blank" title="Portfolio">
+                        <i class="fas fa-globe"></i>
+                    </a>
                 </div>
             </div>
-            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <i class="fas fa-brain fa-3x text-primary mb-3"></i>
-                        <h5>Clinical Machine Learning</h5>
-                        <p>Using machine learning models to predict biomarkers for neurodegenerative diseases like Alzheimer's and Parkinson's.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <h3>Doctoral Researcher</h3>
+                    <p>
+                        Doctoral Candidate at the <strong>University of Bonn</strong>, working under the supervision of
+                        <strong>Prof. Martin Hofmann-Apitius</strong> and <strong>Prof. Marie-Christine Simon</strong>
+                        in the field of <strong>Intelligent Systems for Microbiome</strong>.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-box">
+                            <div class="stat-number">2+</div>
+                            <div class="stat-label">Publications</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">LinkedIn Connections</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">3.7K</div>
+                            <div class="stat-label">LinkedIn Followers</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">53</div>
+                            <div class="stat-label">Skills Listed</div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <i class="fas fa-code fa-3x text-primary mb-3"></i>
-                        <h5>Open Source Tools</h5>
-                        <p>Building accessible bioinformatics solutions with a focus on enhancing healthcare and research efficiency.</p>
+                <div class="about-content">
+                    <h3>Research & Professional Summary</h3>
+                    <p>
+                        Currently pursuing my doctoral degree at the <strong>University of Bonn</strong>, I specialize in
+                        <strong>Intelligent Systems for Microbiome</strong> research. My work focuses on developing
+                        AI-driven solutions for microbiome data analysis and standardization.
+                    </p>
+                    <p>
+                        At Fraunhofer SCAI, I built microbiome-focused FAIR data tools including Common Data Models (CDM),
+                        extraction workflows, and compliance checking systems. I've collaborated with ZB MED and contributed
+                        to antimicrobial resistance and computational biology projects.
+                    </p>
+                    <p>
+                        My interests span metadata standards, ontologies, knowledge representation, local LLM workflows,
+                        RAG systems, and scientific information extraction—with peer-reviewed contributions to microbiology
+                        and biomedical research.
+                    </p>
+                    <div class="highlights">
+                        <span class="highlight"><i class="fas fa-check"></i> FAIR Data Systems</span>
+                        <span class="highlight"><i class="fas fa-check"></i> Microbiome Informatics</span>
+                        <span class="highlight"><i class="fas fa-check"></i> LLM/NLP/RAG</span>
+                        <span class="highlight"><i class="fas fa-check"></i> Biomedical AI</span>
+                        <span class="highlight"><i class="fas fa-check"></i> Ontology Mapping</span>
+                        <span class="highlight"><i class="fas fa-check"></i> Scientific Writing</span>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<style>
-    /* Add this CSS rule to increase the font size of the Education section */
-    .education-section .card-title {
-        font-size: 2.5rem; /* Adjust the size as needed */
-    }
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2>Professional Experience</h2>
+                <p>Research and industry experience in biomedical informatics and AI</p>
+                <div class="section-line"></div>
+            </div>
 
-    .education-section ul li {
-        font-size: 2.1rem; /* Optional: Increase font size for list items */
-    }
-</style>
-
-<!-- Education & Skills -->
-<section class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-5" data-aos="fade-up">Education & Skills</h2>
-
-        <div class="row">
-            <!-- Education Section -->
-            <div class="col-md-6" data-aos="fade-right">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">Education</h5>
-                        <ul>
-                            <li><strong>MSc Life Science Informatics</strong> - Bonn-Aachen International Center for Information Technology (b-it) (Oct 2023 - Present)</li>
-                            <li><strong>Bachelor’s of Engineering in Biotechnology, Minor in Economics</strong> - Delhi Technological University (July 2020 - 2023) - Cumulative Percentage: 92.5%</li>
-                            <li><strong>Diploma in Computer Engineering</strong> - Amity University, Uttar Pradesh (July 2017 - June 2020) - Cumulative Percentage: 80.4%</li>
+            <div class="timeline">
+                <!-- Fraunhofer SCAI -->
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <h4>Master Thesis Project</h4>
+                                <h5>Fraunhofer SCAI</h5>
+                                <div class="timeline-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Sankt Augustin, Germany (On-site)
+                                </div>
+                            </div>
+                            <span class="timeline-date">Oct 2025 - Mar 2026</span>
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>Full-time research on biomedical NLP, FAIR data, and LLM-based systems</li>
+                            <li>Developing pipelines for entity extraction, ontology mapping, and RAG</li>
+                            <li>Building standards compliance checking for microbiome research</li>
                         </ul>
                     </div>
                 </div>
-            </div>
 
-<!-- Skills Section -->
-<div class="col-md-6" data-aos="fade-left">
-    <div class="card h-100">
-        <div class="card-body">
-            <h5 class="card-title">Technical Skills</h5>
-            <div class="d-flex flex-wrap">
-                <span class="skill-badge">Python</span>
-                <span class="skill-badge">Machine Learning</span>
-                <span class="skill-badge">Deep Learning</span>
-                <span class="skill-badge">Bioinformatics</span>
-                <span class="skill-badge">SQL</span>
-                <span class="skill-badge">R</span>
-                <span class="skill-badge">TensorFlow</span>
-                <span class="skill-badge">PyTorch</span>
-                <span class="skill-badge">AWS</span>
-                <span class="skill-badge">Docker</span>
-                <span class="skill-badge">Podman</span>
-                <span class="skill-badge">Kubernetes</span>
-                <span class="skill-badge">CI/CD</span>
-                <span class="skill-badge">Git</span>
-                <span class="skill-badge">HPC Workflows</span>
-                <span class="skill-badge">Data Visualization</span>
-                <span class="skill-badge">NLP</span>
-                <span class="skill-badge">Linux</span>
-                <span class="skill-badge">REST APIs</span>
-                <span class="skill-badge">Bioinformatics Pipelines</span>
+                <!-- Fraunhofer HiWi -->
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <h4>Research Assistant (HiWi)</h4>
+                                <h5>Fraunhofer SCAI</h5>
+                                <div class="timeline-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Sankt Augustin, Germany (On-site)
+                                </div>
+                            </div>
+                            <span class="timeline-date">Apr 2025 - Present</span>
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>Building microbiome-focused FAIR data tools (CDM, extraction workflows)</li>
+                            <li>Literature analysis and reproducibility systems using LLMs and NLP</li>
+                            <li>Compliance checking and standards mapping for biomedical data</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ZB MED -->
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <h4>Research Assistant</h4>
+                                <h5>ZB MED - Informationszentrum Lebenswissenschaften</h5>
+                                <div class="timeline-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Cologne, Germany
+                                </div>
+                            </div>
+                            <span class="timeline-date">Nov 2024 - Apr 2025</span>
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>Automated pipelines for document processing (LaTeX to JATS XML)</li>
+                            <li>Editorial infrastructure and open science publishing platform development</li>
+                            <li>Front-end development for PUBLISSO platform</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CSIR India -->
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <h4>Student Researcher</h4>
+                                <h5>CSIR – Institute of Microbial Technology (IMTECH)</h5>
+                                <div class="timeline-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Chandigarh, India (Remote)
+                                </div>
+                            </div>
+                            <span class="timeline-date">Aug 2022 - Oct 2023</span>
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>Developed Galaxy ASIST for drug-bacteria resistance prediction</li>
+                            <li>CLSI/EUCAST breakpoint compliance for antimicrobial susceptibility</li>
+                            <li>Published in Frontiers in Microbiology (IF: 5.2)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Ashoka University -->
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <div>
+                                <h4>Project Intern</h4>
+                                <h5>Ashoka University</h5>
+                                <div class="timeline-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Remote
+                                </div>
+                            </div>
+                            <span class="timeline-date">Jun 2023 - Aug 2023</span>
+                        </div>
+                        <ul class="timeline-tasks">
+                            <li>Research internship focused on computational biology</li>
+                        </ul>
+                    </div>
+                </div>
+
             </div>
         </div>
-    </div>
-</div>
+    </section>
 
-<!-- Professional Journey -->
-<section class="py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center mb-5" data-aos="fade-up">Professional Journey</h2>
-        
-        <div class="timeline">
-
-<!-- Fraunhofer SCAI -->
-<div class="timeline-item left" data-aos="fade-right">
-    <div class="timeline-content">
-        <h4>Thesis Student/Student Assistant</h4>
-        <h5>Fraunhofer SCAI</h5>
-        <p class="text-muted">April 2025 - Present</p>
-        <ul>
-            <li>Researching microbiome lab processes and data models</li>
-            <li>Designing reusable data models for translational microbiome research</li>
-            <li>Exploring FAIR principles for microbiome data governance</li>
-            <li>Using LLMs for ontology learning and data harmonization</li>
-            <li>Mapping shared knowledge across the microbiome research community</li>
-        </ul>
-    </div>
-</div>
-
-
-
-<!-- ZB MED -->
-<div class="timeline-item right" data-aos="fade-left">
-    <div class="timeline-content">
-        <h4>Web Development Intern & Mak Redaktions Editorial Assistant</h4>
-        <h5>ZB MED - PUBLISSO</h5>
-        <p class="text-muted">Mar 2023 - Dec 2023</p>
-        <ul>
-            <li>Designed and developed the PUBLISSO website molecules listing page</li>
-            <li>Worked on bibliographies and references management tools for researchers</li>
-            <li>Automated Applied data masking for privacy compliance</li>
-            <li>Collaborated on content management and web page optimization </li>
-            <li>Improved editorial efficiency by automating content workflows </li>
-        </ul>
-    </div>
-</div>
-
-            <!-- IMTECH -->
-            <div class="timeline-item left" data-aos="fade-right">
-                <div class="timeline-content">
-                    <h4>Research Trainee</h4>
-                    <h5>CSIR – Institute Of Microbial Technology (IMTECH)</h5>
-                    <p class="text-muted">May 2022 - Aug 2024</p>
-                    <ul>
-                        <li>Developed machine learning models for antimicrobial resistance diagnostics</li>
-                        <li>Created an automated pipeline for clinical isolate characterization</li>
-                        <li>Utilized NLP for identifying COVID-19 drug inhibitors</li>
-                    </ul>
-                </div>
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2>Skills & Technologies</h2>
+                <p>Core competencies in AI, data science, and bioinformatics</p>
+                <div class="section-line"></div>
             </div>
 
-            <!-- JSimple -->
-            <div class="timeline-item right" data-aos="fade-left">
-                <div class="timeline-content">
-                    <h4>Business Analyst Intern</h4>
-                    <h5>JSimple, IT Training and Development</h5>
-                    <p class="text-muted">Aug 2021 - Nov 2021</p>
-                    <ul>
-                        <li>Operated CRUD functions in a real-time database</li>
-                        <li>Created APIs for HRMS software</li>
-                    </ul>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>AI & Machine Learning</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">Scikit-learn</span>
+                        <span class="skill-tag">CatBoost</span>
+                    </div>
                 </div>
-            </div>
 
-            <!-- JavaTpoint -->
-            <div class="timeline-item left" data-aos="fade-right">
-                <div class="timeline-content">
-                    <h4>Python Content Developer</h4>
-                    <h5>JavaTpoint.com</h5>
-                    <p class="text-muted">June 2021 - Sep 2021</p>
-                    <ul>
-                        <li>Worked on various Python libraries for machine learning</li>
-                        <li>Content writing on data visualization tools</li>
-                    </ul>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h4>NLP & LLMs</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">RAG Systems</span>
+                        <span class="skill-tag">LLM Fine-tuning</span>
+                        <span class="skill-tag">Entity Extraction</span>
+                        <span class="skill-tag">Ontology Mapping</span>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- Research Contributions -->
-<section class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-5" data-aos="fade-up">Research Contributions</h2>
-        
-        <div class="row g-4">
-            <div class="col-md-6" data-aos="zoom-in">
-                <div class="card publication-card h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">Galaxy ASIST Platform</h5>
-                        <p class="text-muted">Frontiers in Microbiology (IF: 5.2)</p>
-                        <p>Developed web-based platform for antimicrobial susceptibility analysis.</p>
-                        <a href="https://doi.org/10.3389/fmicb.2022.1041847" class="btn btn-primary">
-                            View Publication
-                        </a>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h4>Bioinformatics</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Galaxy Platform</span>
+                        <span class="skill-tag">QUAST</span>
+                        <span class="skill-tag">ABRicate</span>
+                        <span class="skill-tag">Genome Analysis</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h4>Data & APIs</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">Docker</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <h4>Web Development</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">Firebase</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Data Analysis</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">Jupyter</span>
                     </div>
                 </div>
             </div>
 
-            <div class="col-md-6" data-aos="zoom-in" data-aos-delay="100">
-                <div class="card publication-card h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">Huntington's Disease Biomarker Discovery</h5>
-                        <p class="text-muted">IEEE Conference</p>
-                        <p>CatBoost model achieving 92% accuracy in HD stage prediction using clinical data.</p>
-                        <a href="https://ieeexplore.ieee.org/document/10220841" class="btn btn-primary">
-                            View Conference Paper
+            <div class="focus-grid">
+                <div class="focus-card">
+                    <h4><i class="fas fa-search"></i> FAIR Data Systems</h4>
+                    <p>Building Findable, Accessible, Interoperable, and Reusable data infrastructure for microbiome and biomedical research.</p>
+                </div>
+                <div class="focus-card">
+                    <h4><i class="fas fa-robot"></i> Applied AI & LLMs</h4>
+                    <p>Developing RAG architectures, local LLM workflows, and NLP pipelines for scientific information extraction.</p>
+                </div>
+                <div class="focus-card">
+                    <h4><i class="fas fa-microbe"></i> Microbiome Informatics</h4>
+                    <p>Standardizing microbiome metadata, Common Data Models, and compliance workflows for translational research.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section class="publications" id="publications">
+        <div class="container">
+            <div class="section-header">
+                <h2>Publications & Research</h2>
+                <p>Peer-reviewed contributions to microbiology and biomedical research</p>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="pub-grid">
+                <div class="pub-card">
+                    <span class="pub-journal">Frontiers in Microbiology (IF: 5.2)</span>
+                    <h4>Galaxy ASIST: A Web-Based Platform for Mapping and Assessment of Global Standards of Antimicrobial Susceptibility</h4>
+                    <p>Automated antimicrobial resistance profiling using QUAST and ABRicate tools. A comprehensive platform for drug-bacteria resistance prediction.</p>
+                    <a href="https://doi.org/10.3389/fmicb.2022.1041847" target="_blank" class="pub-link">
+                        <span>View Publication</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="pub-card">
+                    <span class="pub-journal">IEEE ICIRCA 2023</span>
+                    <h4>Huntington's Disease Biomarker Discovery: A Computational Approach</h4>
+                    <p>CatBoost model achieving 92% accuracy in pre-manifest Huntington's disease stage prediction using TRACK-HD dataset.</p>
+                    <a href="https://doi.org/10.1109/ICIRCA57980.2023.10220841" target="_blank" class="pub-link">
+                        <span>View Publication</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education" id="education">
+        <div class="container">
+            <div class="section-header">
+                <h2>Education</h2>
+                <p>Strong academic foundation in life sciences and informatics</p>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <h4>MSc Life Science Informatics</h4>
+                    <h5>Bonn-Aachen International Center for Information Technology (b-it)</h5>
+                    <div class="edu-date">Oct 2023 - Mar 2026 | University of Bonn</div>
+                    <ul class="edu-details">
+                        <li><i class="fas fa-graduation-cap"></i> Grade: 1.7/5 (Gut)</li>
+                        <li><i class="fas fa-book"></i> Machine Learning, Deep Learning, NLP</li>
+                        <li><i class="fas fa-flask"></i> Imaging, Bio/Cheminformatics</li>
+                        <li><i class="fas fa-calculator"></i> Applied Mathematics</li>
+                        <li><i class="fas fa-file-alt"></i> Thesis: Automated Framework for Microbiome Reporting-Standards Compliance (NLP, LLMs, RAG, Ontologies)</li>
+                    </ul>
+                </div>
+
+                <div class="edu-card">
+                    <h4>BTech Biotechnology</h4>
+                    <h5>Delhi Technological University (DTU)</h5>
+                    <div class="edu-date">Jul 2020 - Jul 2023 | Delhi, India</div>
+                    <ul class="edu-details">
+                        <li><i class="fas fa-graduation-cap"></i> Cumulative Percentage: 92.5%</li>
+                        <li><i class="fas fa-chart-bar"></i> Minor in Economics</li>
+                        <li><i class="fas fa-users"></i> Data Science & Analytics Club</li>
+                        <li><i class="fas fa-leaf"></i> Environment & Biotech Club</li>
+                    </ul>
+                </div>
+
+                <div class="edu-card">
+                    <h4>Diploma in Computer Engineering</h4>
+                    <h5>Amity University, Uttar Pradesh</h5>
+                    <div class="edu-date">Jul 2017 - Jun 2020</div>
+                    <ul class="edu-details">
+                        <li><i class="fas fa-graduation-cap"></i> Cumulative Percentage: 80.4%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="edu-grid" style="margin-top: 40px;">
+                <div class="edu-card">
+                    <h4>Certifications</h4>
+                    <ul class="edu-details">
+                        <li><i class="fas fa-certificate"></i> Machine Learning Master Course - Coding Blocks (Jan 2022)</li>
+                        <li><i class="fas fa-certificate"></i> Introduction to Genomic Technologies - Coursera (Dec 2021)</li>
+                    </ul>
+                </div>
+                <div class="edu-card">
+                    <h4>Languages & Tests</h4>
+                    <ul class="edu-details">
+                        <li><i class="fas fa-language"></i> English: Native/Bilingual</li>
+                        <li><i class="fas fa-language"></i> German: Elementary</li>
+                        <li><i class="fas fa-clipboard-check"></i> TOEFL: 106/120</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Interested in research collaborations or opportunities? Let's connect!</p>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Let's Work Together</h3>
+                    <p>
+                        I'm actively seeking Student Researcher positions in bioinformatics,
+                        FAIR data systems, or applied AI for biomedical/life science applications.
+                        Whether you have a research collaboration in mind or just want to connect,
+                        feel free to reach out!
+                    </p>
+                    <div class="contact-details">
+                        <a href="mailto:s78jkalr@uni-bonn.de" class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>s78jkalr@uni-bonn.de</span>
+                        </a>
+                        <a href="tel:+4915510420347" class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+49 15510420347</span>
+                        </a>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Cologne Bonn Region, Germany</span>
+                        </div>
+                        <a href="https://www.linkedin.com/in/jasmeer-singh/" target="_blank" class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <span>linkedin.com/in/jasmeer-singh</span>
+                        </a>
+                        <a href="https://github.com/Jasmeer57" target="_blank" class="contact-item">
+                            <i class="fab fa-github"></i>
+                            <span>github.com/Jasmeer57</span>
                         </a>
                     </div>
                 </div>
+
+                <form class="contact-form" action="https://formspree.io/f/xpwppnrr" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-
-<!-- Skill Graphs Section -->
-<section class="py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center mb-5" data-aos="fade-up">Skill Proficiency</h2>
-        <div class="row">
-            <!-- Skill 1 -->
-            <div class="col-md-6 mb-4" data-aos="fade-right">
-                <h5>Data Structures & Algorithms</h5>
-                <div class="progress">
-                    <div class="progress-bar bg-primary" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
-                </div>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://github.com/Jasmeer57" target="_blank" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/jasmeer-singh/" target="_blank" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="mailto:s78jkalr@uni-bonn.de" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://jasmeer57.github.io/Portfolio_Jasmeer/" target="_blank" title="Portfolio">
+                    <i class="fas fa-globe"></i>
+                </a>
             </div>
-            <!-- Skill 2 -->
-            <div class="col-md-6 mb-4" data-aos="fade-left">
-                <h5>Operating Systems</h5>
-                <div class="progress">
-                    <div class="progress-bar bg-success" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
-                </div>
-            </div>
-            <!-- Skill 3 -->
-            <div class="col-md-6 mb-4" data-aos="fade-right">
-                <h5>Computer Networks</h5>
-                <div class="progress">
-                    <div class="progress-bar bg-warning" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
-                </div>
-            </div>
-            <!-- Skill 4 -->
-            <div class="col-md-6 mb-4" data-aos="fade-left">
-                <h5>Machine Learning</h5>
-                <div class="progress">
-                    <div class="progress-bar bg-danger" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">85%</div>
-                </div>
-            </div>
-            <!-- Skill 5 -->
-            <div class="col-md-6 mb-4" data-aos="fade-right">
-                <h5>Python</h5>
-                <div class="progress">
-                    <div class="progress-bar bg-info" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">95%</div>
-                </div>
-            </div>
-            <!-- Skill 6 -->
-            <div class="col-md-6 mb-4" data-aos="fade-left">
-                <h5>Docker</h5>
-                <div class="progress">
-                    <div class="progress-bar bg-secondary" role="progressbar" style="width: 70%;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">70%</div>
-                </div>
-            </div>
-            <!-- Skill 7 -->
-            <div class="col-md-6 mb-4" data-aos="fade-right">
-                <h5>Neural Networks</h5>
-                <div class="progress">
-                    <div class="progress-bar bg-primary" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
-                </div>
-            </div>
-            <!-- Skill 8 -->
-            <div class="col-md-6 mb-4" data-aos="fade-left">
-                <h5>Chemoinformatics</h5>
-                <div class="progress">
-                    <div class="progress-bar bg-warning" role="progressbar" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">40%</div>
-                </div>
-            </div>
-            <!-- Skill 9 -->
-            <div class="col-md-6 mb-4" data-aos="fade-right">
-                <h5>Bioinformatics</h5>
-                <div class="progress">
-                    <div class="progress-bar bg-success" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
-                </div>
-            </div>
-            <!-- Skill 10 -->
-            <div class="col-md-6 mb-4" data-aos="fade-left">
-                <h5>Technical Research</h5>
-                <div class="progress">
-                    <div class="progress-bar bg-warning" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
-                </div>
-            </div>
+            <p>&copy; 2026 Jasmeer Singh. All rights reserved.</p>
         </div>
-    </div>
-</section>
+    </footer>
 
+    <!-- Scripts -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
 
-<section class="py-5">
-  <div class="container">
-      <h2 class="text-center mb-5" data-aos="fade-up">Contact Me</h2>
-      <form action="https://formspree.io/f/xpwppnrr" method="POST" data-aos="fade-up">
-          <div class="mb-3">
-              <label for="email" class="form-label">Your Email</label>
-              <input type="email" class="form-control" id="email" name="email" required>
-          </div>
-          <div class="mb-3">
-              <label for="message" class="form-label">Your Message</label>
-              <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
-          </div>
-          <!-- Add any other form fields here if needed -->
-          <button type="submit" class="btn btn-primary">Send Message</button>
-      </form>
-  </div>
-</section>
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
 
-<!-- Footer -->
-<section class="footer">
-  <div class="container text-center">
-      <p>&copy; 2025 Jasmeer Singh Kalra. All rights reserved.</p>
-      <div class="d-flex justify-content-center gap-3">
-          <a href="https://github.com/Jasmeer57" class="text-white">
-              <i class="fab fa-github fa-2x"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/jasmeer-singh/" class="text-white">
-              <i class="fab fa-linkedin fa-2x"></i>
-          </a>
-          <a href="mailto:s78jkalr@uni-bonn.de" class="text-white">
-              <i class="fas fa-envelope fa-2x"></i>
-          </a>
-      </div>
-  </div>
-</section>
-<div id="loading" style="position: fixed; width: 100%; height: 100%; background: white; z-index: 9999; display: flex; justify-content: center; align-items: center;">
-  <div class="spinner-border text-primary" role="status">
-      <span class="visually-hidden">Loading...</span>
-  </div>
-</div>
+        // Close mobile nav when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
 
-<script>
-  window.addEventListener('load', () => {
-      document.getElementById('loading').style.display = 'none';
-  });
-</script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
 
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-    AOS.init();
-</script>
-<button id="back-to-top" class="btn btn-primary" style="position: fixed; bottom: 20px; right: 20px; display: none;">
-  ↑ Back to Top
-</button>
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
 
-<script>
-  const backToTopButton = document.getElementById('back-to-top');
-  window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-          backToTopButton.style.display = 'block';
-      } else {
-          backToTopButton.style.display = 'none';
-      }
-  });
-  backToTopButton.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-</script>
-<script>
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-          e.preventDefault();
-          document.querySelector(this.getAttribute('href')).scrollIntoView({
-              behavior: 'smooth'
-          });
-      });
-  });
-</script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
 
+        document.querySelectorAll('.timeline-item, .skill-card, .pub-card, .edu-card, .focus-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
 
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.pageYOffset;
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
 
-
+                if (navLink) {
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        navLink.style.color = '#38b2ac';
+                    } else {
+                        navLink.style.color = '';
+                    }
+                }
+            });
+        });
+    </script>
 </body>
 </html>
