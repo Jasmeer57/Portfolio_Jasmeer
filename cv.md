@@ -5,8 +5,9 @@ Bonn, Germany | +49 15510420347 | <s78jkalr@uni-bonn.de>
 ## EDUCATION
 
 **MSc Life Science Informatics**  
-Bonn-Aachen International Center for Information Technology (b-it) | Oct 2023 – Present  
-Cumulative Grade: 2.3
+Bonn-Aachen International Center for Information Technology (b-it) | Oct 2023 – Mar 2026  
+Cumulative Grade: 1.7 (Gut)  
+Thesis: Computational framework for microbiome reporting standard compliance using NLP, LLMs, and RAG
 
 **Bachelor of Engineering in Biotechnology (Minor: Economics)**  
 Delhi Technological University | Jul 2020 – Jul 2023  
@@ -18,16 +19,16 @@ Cumulative Percentage: 80.4%
 
 ## WORK EXPERIENCE
 
-**Thesis Student/Student Assistant**  
-Fraunhofer SCAI | Apr 2025 – Present (Expected)  
-- Researched microbiome lab processes and designed FAIR-compliant data models for translational research.  
-- Automated ontology learning using LLMs, reducing data harmonization time by 30%.  
-- Mapped shared knowledge across microbiome communities using Python and Docker.
+**Doctoral Researcher**  
+The University of Bonn | Apr 2026 – Present  
+- Research in Biomedical Data Science, Retrieval-Augmented Generation (RAG), and Life Science Informatics.
+**Master Thesis Project / Research Assistant (HiWi)**  
+Fraunhofer SCAI | Apr 2025 – Mar 2026  
+- Created computational frameworks for biomedical NLP, FAIR data infrastructure, and LLM-based systems using entity extraction, ontology mapping, RAG pipelines, and automated compliance checks.
 
 **Web Development Intern & Editorial Assistant**  
-ZB MED - PUBLISSO | Mar 2023 – Dec 2023  
-- Developed GDPR-compliant bibliographic tools using HTML/CSS/JavaScript for researchers.  
-- Automated data masking workflows, improving CMS efficiency by 20%.
+ZB MED - PUBLISSO | Nov 2024 – Apr 2025  
+- Developed automated pipelines for processing scientific documents. Converted LaTeX manuscripts to JATS XML. Contributed to editorial infrastructure and front-end development.
 
 **Research Trainee (Ab-Open Lab)**  
 CSIR – Institute of Microbial Technology (IMTECH) | May 2022 – Aug 2022  
@@ -37,11 +38,11 @@ CSIR – Institute of Microbial Technology (IMTECH) | May 2022 – Aug 2022
 ## TECHNICAL SKILLS
 
 **Programming Languages:**  
-- Python, SQL, JavaScript, HTML, CSS, React.js
+- Python, SQL, JavaScript, HTML, CSS, React.js, Bash
 **Machine Learning:**  
-- Deep Learning, Neural Networks, Natural Language Processing (NLP), Data Analysis, Model Evaluation
+- Deep Learning, Neural Networks, Natural Language Processing (NLP), Data Analysis, Model Evaluation, LLMs (Large Language Models), RAG
 **Tools & Technologies:**  
-- PyTorch, TensorFlow, Keras, OpenCV, Docker, Git, Linux, MongoDB, Tableau, Galaxy Platform, QUAST, ABRicate, FastAPI, SQLAlchemy, PDM, pytest
+- PyTorch, TensorFlow, Keras, OpenCV, Docker, Git, Linux, MongoDB, Tableau, Galaxy Platform, QUAST, ABRicate, FastAPI, SQLAlchemy, PDM, pytest, MCP (Model Context Protocol), RAG (Retrieval-Augmented Generation)
 **Database Management & Development:**  
 - Relational Databases, Database Design, CRUD Operations, RESTful APIs
 **Web Development:**  
@@ -81,8 +82,11 @@ CSIR – Institute of Microbial Technology (IMTECH) | May 2022 – Aug 2022
 - Developed Python/Linux tools for antimicrobial resistance profiling (QUAST/ABRicate).  
 - Published: Frontiers in Microbiology. DOI: [10.3389/fmicb.2022.1041847](https://doi.org/10.3389/fmicb.2022.1041847)
 
-**Machine Learning for AMR Gene Prediction** | Jan 2024 – Present  
-- Training CNN/RNN models to predict antimicrobial resistance genes (PyTorch).
+**Machine Learning for AMR Gene Prediction** | Jan 2024 – Present
+- Training CNN and RNN models (including LSTM, GRU, and 1D-CNN architectures) to predict antimicrobial resistance genes (PyTorch).
+
+**MSc Thesis: Computational framework for microbiome reporting standard compliance using NLP, LLMs, and RAG** | Oct 2023 – Mar 2026
+- Developed a computational framework for microbiome reporting standard compliance using NLP, LLMs, and RAG. The framework enables entity extraction, ontology mapping, automated compliance checks, and FAIR data infrastructure.
 
 ## LEADERSHIP & VOLUNTEERING
 

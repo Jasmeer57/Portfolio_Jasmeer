@@ -1,3 +1,10 @@
-Jasmeer_Singh_Kalra_CV.docx
-Jasmeer_Singh_Industry_CV.docx
-Jasmeer_Singh_Kalra_Resume.docx
+*.docx
+*_backup.pdf
+*_updated.pdf
+*.py
+Profile.pdf
+cv.md
+Jasmeer_Singh_LinkedIn_Profile.md
+Jasmeer_Singh_Kalra_CV_Final.md
+Jasmeer_Singh_Kalra_CV_ATS.md
+*.tex
