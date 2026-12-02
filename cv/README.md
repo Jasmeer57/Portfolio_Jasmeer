@@ -14,20 +14,30 @@ folder holds the same four artefacts for one target:
 
 | Folder | Target | Pages | Status |
 | --- | --- | --- | --- |
-| `ai-engineer/` | AI Engineer, LLM orchestration, RAG, agentic automation (Germany/EU) | 2 | Current |
+| `research/` | Researcher roles: computational microbiome, biomedical AI, knowledge graphs | 2 | Current — linked from the site |
+| `ai-engineer/` | AI Engineer, LLM orchestration, RAG, agentic automation (Germany/EU industry) | 2 | Current |
 | `archive/` | Superseded CVs kept for reference only | varies | Do not send |
+
+The two current variants share the same experience, education, publications and
+projects. They differ only in headline, profile paragraph and the skills framing:
+`research/` leads with the microbiome and IBD work, `ai-engineer/` leads with LLM
+orchestration and GraphRAG.
 
 `archive/` holds the four earlier documents (`Jasmeer_Singh_Industry_CV`,
 `Jasmeer_Singh_Kalra_CV`, `Jasmeer_Singh_Kalra_Resume`). They disagree with the
 current CV on dates, titles, and grades, so treat them as history, not sources.
 
-## Building the AI Engineer CV
+## Building a CV
 
 The template needs **pdfLaTeX**, not XeLaTeX or LuaLaTeX: `glyphtounicode` and
 `\pdfgentounicode=1` are pdfTeX primitives that keep the text layer ATS-parsable.
 
 ```powershell
-cd cv/ai-engineer
+cd cv/research
+pdflatex -interaction=nonstopmode Jasmeer_Singh_Kalra_Research_CV.tex
+pdflatex -interaction=nonstopmode Jasmeer_Singh_Kalra_Research_CV.tex
+
+cd ../ai-engineer
 pdflatex -interaction=nonstopmode Jasmeer_Singh_Kalra_AI_Engineer_CV.tex
 pdflatex -interaction=nonstopmode Jasmeer_Singh_Kalra_AI_Engineer_CV.tex
 ```
