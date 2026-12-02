@@ -5,7 +5,7 @@ extraction and knowledge-graph pipelines over the full PubMed IBD corpus, mappin
 gut inflammation.
 
 - **Live site:** https://jasmeer57.github.io/Portfolio_Jasmeer/
-- **CV (PDF):** https://jasmeer57.github.io/Portfolio_Jasmeer/cv/ai-engineer/Jasmeer_Singh_Kalra_AI_Engineer_CV.pdf
+- **CV (PDF):** https://jasmeer57.github.io/Portfolio_Jasmeer/cv/research/Jasmeer_Singh_Kalra_Research_CV.pdf
 - **GitHub:** https://github.com/Jasmeer57
 - **LinkedIn:** https://www.linkedin.com/in/jasmeer-singh/
 - **Email:** jkalra@uni-bonn.de
@@ -15,7 +15,8 @@ gut inflammation.
 | Path | Contents |
 |---|---|
 | `index.html` | The entire site — markup, CSS and JS in one file. No build step. |
-| `cv/ai-engineer/` | Current CV: LaTeX source, PDF, Markdown and DOCX. |
+| `cv/research/` | Research CV: LaTeX source, PDF, Markdown and DOCX. Linked from the site. |
+| `cv/ai-engineer/` | AI Engineer CV for industry roles: same four artefacts. |
 | `cv/archive/` | Older CVs, kept for reference only. |
 | `cv/README.md` | CV variants and per-variant rules. |
 
@@ -34,10 +35,12 @@ Requires pdfLaTeX, not XeLaTeX — `glyphtounicode` and `\pdfgentounicode=1` kee
 ATS-parsable:
 
 ```powershell
-cd cv/ai-engineer
-pdflatex -interaction=nonstopmode Jasmeer_Singh_Kalra_AI_Engineer_CV.tex
-pdflatex -interaction=nonstopmode Jasmeer_Singh_Kalra_AI_Engineer_CV.tex
+cd cv/research
+pdflatex -interaction=nonstopmode Jasmeer_Singh_Kalra_Research_CV.tex
+pdflatex -interaction=nonstopmode Jasmeer_Singh_Kalra_Research_CV.tex
 ```
+
+The AI Engineer variant builds the same way from `cv/ai-engineer/`.
 
 ## Deployment
 
