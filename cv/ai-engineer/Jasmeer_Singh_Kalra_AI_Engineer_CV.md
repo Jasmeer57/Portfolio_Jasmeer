@@ -63,10 +63,10 @@ AI engineer focused on LLM orchestration, retrieval and knowledge graphs. I buil
 - Built a backend for specimen data management with FastAPI and SQLAlchemy, exposing CRUD REST endpoints and a CLI.
 - Added pytest coverage, auto-generated OpenAPI documentation (Swagger UI, ReDoc), and a Docker-based setup.
 
-**Multi-modal Analysis of GLP-1 Response Variability** | Python, XGBoost, LightGBM, Optuna, MLflow, SHAP, PyMC, statsmodels | [start month/year] – Present
+**Multi-modal Analysis of GLP-1 Response Variability** | Python, XGBoost, LightGBM, Optuna, MLflow, SHAP, PyMC, statsmodels | Sept. 2026 – Present
 - Integrated clinical, dietary (FFQ), OGTT/MMTT biomarker and PLINK-format genotype data for 119 participants across seven timepoints and two challenge tests.
 - Ran correlation analysis linking FFQ nutrient intake to insulin, glucose and GLP-1 responses, then built Optuna-tuned XGBoost/LightGBM ensembles with SHAP attribution, MLflow-tracked runs, bootstrap mediation and Bayesian hierarchical models.
-- Guarded against optimistic bias with five-fold nested cross-validation (inner tuning, outer evaluation) and 1,000-permutation null models for the multivariate associations; presented results to [audience], Oct 2026.
+- Guarded against optimistic bias with five-fold nested cross-validation (inner tuning, outer evaluation) and 1,000-permutation null models for the multivariate associations; presented results to the University of Bonn and DZNE consortium, Oct. 2026.
 
 ## LANGUAGES
 
