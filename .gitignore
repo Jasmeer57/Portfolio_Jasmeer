@@ -1,3 +1,10 @@
 Jasmeer_Singh_Kalra_CV.docx
 Jasmeer_Singh_Industry_CV.docx
 Jasmeer_Singh_Kalra_Resume.docx
+Jasmeer_Singh_Kalra_AI_Engineer_CV.docx
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.synctex.gz
